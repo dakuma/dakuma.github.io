@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warsim — Doom 1.0</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/classes/Warrior.js" defer></script>
+  <script src="js/classes/Weapon.js" defer></script>
+  <script src="js/classes/Armour.js" defer></script>
+  <script src="js/classes/Battle.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">THE ARENA / 01</span><h1>Warsim: Doom</h1><p>Forge your warrior. Face the unknown.</p></header>
+    <audio id="music" src="assets/audio/opening.wav" loop preload="auto"></audio>
+    <button id="musicToggle" type="button" aria-pressed="false">Start music</button>
+    <button id="effectsToggle" type="button" aria-pressed="true">Sound effects: on</button>
+    <section id="setup">
+      <h2>Prepare for battle</h2>
+      <form id="loadout">
+        <div id="choices"></div>
+        <aside id="summary" aria-live="polite"></aside>
+        <button class="primary" type="submit">Enter the arena →</button>
+      </form>
+    </section>
+    <section id="game" hidden>
+      <div class="toolbar"><button id="back">← Change loadout</button><span id="round">ROUND 0</span><button id="restart">New encounter</button><button id="viewResult" hidden>View result</button></div>
+      <div class="battle-layout">
+        <div class="battle-main">
+      <div class="arena">
+        <article class="fighter" id="player"><small>YOUR WARRIOR</small><h2 id="playerName"></h2><div class="portrait" id="playerArt"></div><progress id="playerHP" aria-label="Player health"></progress><p id="playerStats"></p><p id="equipment"></p></article>
+        <div class="versus">VS</div>
+        <article class="fighter enemy" id="enemy"><small>THE ENEMY</small><h2 id="enemyName"></h2><div class="portrait" id="enemyArt"></div><progress id="enemyHP" aria-label="Enemy health"></progress><p id="enemyStats"></p><p id="enemyInfo"></p></article>
+      </div>
+      <h2 id="status" aria-live="polite">Choose your move</h2>
+      <div id="actions" class="actions"></div>
+        </div>
+      <section class="journal"><h3>Battle journal</h3><ol id="log" aria-live="polite"></ol></section>
+      </div>
+    </section>
+    <section id="result" class="result-screen" hidden aria-labelledby="resultTitle">
+      <div id="resultArt" class="result-art" aria-hidden="true"></div>
+      <p class="eyebrow">THE BATTLE IS OVER</p>
+      <h2 id="resultTitle" tabindex="-1"></h2>
+      <p id="resultMessage"></p>
+      <div id="resultStats" class="result-stats"></div>
+      <div class="result-actions">
+        <button id="playAgain" class="primary" type="button">Play again →</button>
+        <button id="reviewBattle" type="button">Review battle journal</button>
+      </div>
+    </section>
+    <footer>WARSIM: DOOM / VANILLA HTML · CSS · JS</footer>
+  </main>
+</body>
+</html>
